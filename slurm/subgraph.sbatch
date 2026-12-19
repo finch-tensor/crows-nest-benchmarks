@@ -17,7 +17,7 @@ set -euo pipefail
 
 DATASETS=(dblp youtube)
 CHUNKS=12
-CONFIG=galley-cost-lp
+CONFIG=crows-nest
 RUNS=5
 TIMEOUT=600
 

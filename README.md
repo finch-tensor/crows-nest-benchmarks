@@ -49,9 +49,9 @@ Every count is checked against the ground truth (`gt`).
   query families. The G-CARE graphs (`human`, `aids`, ...) come from the
   G-CARE archives on Google Drive.
 - **Configs** are presets from `src/finchtensorbench/benchmarks/autoschedule.py`
-  (`default`, `galley`, `galley-cost`, `galley-lp`, `galley-cost-lp`,
+  (`crows-nest`, `default`, `galley`, `galley-cost`, `galley-lp`,
   `galley-sampling`), or `logic/loop/formatter/stats`. The paper's
-  subgraph-matching results use `galley-cost-lp`.
+  subgraph-matching results use `crows-nest`.
 - **Results**: a CSV and each query's plan go in `graph/subgraph_matching/`
   (`--output-dir` to change it).
 - **One query at a time**: the runner measures one query at a time, capped at
@@ -71,7 +71,7 @@ Galley.jl on the same queries and node:
 
 ```bash
 JULIA="julia +1.11" src/finchtensorbench/benchmarks/subgraph/run_subgraph.sh \
-    -d "dblp youtube" -c galley-cost-lp -g -n 12 \
+    -d "dblp youtube" -c crows-nest -g -n 12 \
     -s "--account=ACCOUNT --qos=QOS --constraint=NODE_FEATURE"
 ```
 

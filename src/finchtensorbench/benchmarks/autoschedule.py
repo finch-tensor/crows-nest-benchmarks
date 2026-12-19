@@ -160,9 +160,10 @@ PRESETS = {
     "galley-cost": SchedulerConfig("galley-bfs", "bfs", "cost", "dc", workspace=True),
     # galley with LpBound statistics instead of degree constraints
     "galley-lp": SchedulerConfig("galley-bfs", "bfs", "galley", "lp", workspace=True),
-    # galley-cost with LpBound statistics: the config of the paper's
-    # subgraph-matching results (recorded there as galley-bfs/bfs/cost/lp/ws)
-    "galley-cost-lp": SchedulerConfig(
+    # Crow's Nest, the config of the paper's subgraph-matching results
+    # (recorded there as galley-bfs/bfs/cost/lp/ws): galley-cost with LpBound
+    # statistics
+    "crows-nest": SchedulerConfig(
         "galley-bfs", "bfs", "cost", "lp", workspace=True
     ),
     # galley with sampling statistics instead of degree constraints

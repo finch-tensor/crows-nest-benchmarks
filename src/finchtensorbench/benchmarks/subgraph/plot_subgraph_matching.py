@@ -84,6 +84,7 @@ PRESET_STATS = {
     "galley": "dc",
     "galley-cost": "dc",
     "galley-lp": "lp",
+    "crows-nest": "lp",
     "galley-sampling": "sampling",
 }
 

@@ -152,7 +152,8 @@ def main(argv=None):
     parser.add_argument("--load-timeout", type=float, default=1800.0,
                         help="seconds a worker may take to load the workload")
     parser.add_argument("--max-queries-per-worker", type=int, default=50)
-    parser.add_argument("--memory-limit-gb", type=float, default=16.0)
+    parser.add_argument("--memory-limit-gb", type=float, default=16.0,
+                        help="kill a worker above this resident memory (0 disables)")
     parser.add_argument("--queries", nargs="+",
                         help="query names, e.g. sparse_8/query_sparse_8_84 (default: all)")
     parser.add_argument("--families", nargs="+", help="e.g. dense_4 sparse_8")
@@ -296,7 +297,7 @@ def main(argv=None):
                                    if line.startswith("VmRSS:"))
                     except (OSError, StopIteration):
                         rss = 0.0
-                    if now > deadline or rss > args.memory_limit_gb:
+                    if now > deadline or 0 < args.memory_limit_gb < rss:
                         over = now > deadline
                         worker.stop()
                         if current is None:

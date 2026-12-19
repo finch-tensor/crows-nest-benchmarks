@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH -J crowsnest-subgraph-merge
-#SBATCH -A gts-wahrens6
+#SBATCH -A gts-wahrens6-pose
 #SBATCH -q inferno
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

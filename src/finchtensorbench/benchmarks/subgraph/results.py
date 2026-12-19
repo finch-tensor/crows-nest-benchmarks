@@ -19,7 +19,7 @@ PLAN_STATUSES = ("planned", "timeout", "oom", "error", "crash")
 
 # Where and under what limits a row was measured; both runners write these.
 PROVENANCE_FIELDS = (
-    "host", "cpu_model", "slurm_job", "shard",
+    "host", "cpu_model", "ram_gb", "slurm_job", "shard",
     "memory_limit_gb", "timeout_s", "first_timeout_s",
 )
 
@@ -63,6 +63,7 @@ def provenance(args) -> dict:
     return {
         "host": socket.gethostname(),
         "cpu_model": cpu_model(),
+        "ram_gb": round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024**3),
         "slurm_job": job,
         "shard": f"{args.shard[0]}/{args.shard[1]}" if args.shard else "",
         "memory_limit_gb": args.memory_limit_gb,

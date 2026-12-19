@@ -10,9 +10,9 @@ system and dataset.
 
 It checks that every shard of every name is there, that no query appears
 twice, and that each dataset's systems ran the same queries, and says which
-hosts and CPU models the rows came from.  It exits non-zero if anything is
-missing, after writing what there is, so an incomplete run is never mistaken
-for a complete one.
+hosts and node types (CPU model and RAM) the rows came from.  It exits
+non-zero if anything is missing, after writing what there is, so an incomplete
+run is never mistaken for a complete one.
 """
 
 from __future__ import annotations
@@ -26,6 +26,11 @@ from pathlib import Path
 
 SHARD = re.compile(r"^(?P<name>.+)_s(?P<index>\d+)of(?P<count>\d+)\.csv$")
 GALLEY_SUFFIX = "_galleyjl"
+
+
+def node_type(row: dict) -> str:
+    kind = row.get("cpu_model", "?")
+    return f"{kind}, {row['ram_gb']} GB" if row.get("ram_gb") else kind
 
 
 def merge(run_dir: Path) -> list[str]:
@@ -75,14 +80,15 @@ def merge(run_dir: Path) -> list[str]:
             writer = csv.DictWriter(file, fieldnames=fields)
             writer.writeheader()
             writer.writerows(rows)
-        machines = Counter((r.get("host", "?"), r.get("cpu_model", "?")) for r in rows)
+        # A node type is its CPU model and RAM (no memory limit: RAM matters).
+        machines = Counter((r.get("host", "?"), node_type(r)) for r in rows)
         print(f"{out}: {len(rows)} rows from {len(by_index)} of {count} shards")
-        for (host, model), n in sorted(machines.items()):
-            print(f"    {n:4} rows on {host} ({model})")
-        models = {model for _, model in machines}
-        if len(models) > 1:
-            problems.append(f"{name}: rows from {len(models)} different CPU models "
-                            f"({sorted(models)}); pin a node type with --constraint")
+        for (host, kind), n in sorted(machines.items()):
+            print(f"    {n:4} rows on {host} ({kind})")
+        kinds = {kind for _, kind in machines}
+        if len(kinds) > 1:
+            problems.append(f"{name}: rows from {len(kinds)} different node types "
+                            f"({sorted(kinds)}); pin a node type with --constraint")
     # Each dataset's systems should have run the same queries.
     for name in queries:
         if name.endswith(GALLEY_SUFFIX):

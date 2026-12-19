@@ -81,7 +81,7 @@ def test_merge_reports_systems_on_different_queries(tmp_path):
 def test_merge_reports_mixed_node_types(tmp_path):
     problems = run(tmp_path, ("dblp", 0, 2, ["a"], True, "Xeon"),
                    ("dblp", 1, 2, ["b"], True, "EPYC"))
-    assert any("different CPU models" in p for p in problems)
+    assert any("different node types" in p for p in problems)
 
 
 def test_merge_reports_repeated_queries(tmp_path):

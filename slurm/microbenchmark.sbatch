@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH -J crowsnest-micro
-#SBATCH -A gts-wahrens6
+#SBATCH -A gts-wahrens6-pose
 #SBATCH -q inferno
 #SBATCH --array=0-4
 #SBATCH --nodes=1

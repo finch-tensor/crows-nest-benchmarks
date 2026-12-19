@@ -3,11 +3,11 @@
 # which every task has a node to itself (sbatch --exclusive).
 #
 #   src/finchtensorbench/benchmarks/subgraph/run_subgraph.sh [options] [-- subgraph_matching args]
-#   src/finchtensorbench/benchmarks/subgraph/run_subgraph.sh -d "dblp youtube" -c galley-lp -g \
+#   src/finchtensorbench/benchmarks/subgraph/run_subgraph.sh -d "dblp youtube" -c galley-cost-lp -g \
 #       -s "--account=ACCOUNT --qos=QOS --constraint=FEATURE"
 #
 #   -d "DATASETS"  datasets [dblp youtube]
-#   -c "CONFIGS"   Crow's Nest scheduler configs [galley-lp]
+#   -c "CONFIGS"   Crow's Nest scheduler configs [galley-cost-lp, the paper's]
 #   -g             also run Galley.jl, on the same queries and nodes (needs Julia
 #                  1.11: set JULIA, e.g. JULIA="julia +1.11")
 #   -n N           array tasks per dataset; task I runs every Nth query from the
@@ -35,7 +35,7 @@ set -euo pipefail
 command_line=$(printf "%q " "$0" "$@")
 
 datasets="dblp youtube"
-configs="galley-lp"
+configs="galley-cost-lp"
 galley_jl=0
 shards=12
 runs=5

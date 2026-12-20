@@ -1,0 +1,211 @@
+# youtube sparse_8/query_sparse_8_102
+# config: crows-nest (galley-bfs/bfs/cost/lp+uniform/ws)
+# finch-tensor 0.9.0 80b85d6363aa69d6d51b675d0efdedbefc677d2d @ 80b85d6363
+
+query:        S[] += V16[v_0] * V6[v_1] * V13[v_2] * V18[v_3] * V7[v_4] * V2[v_5] * V3[v_6] * V14[v_7] * E0[v_0,v_2] * E0[v_0,v_3] * E0[v_0,v_4] * E0[v_1,v_2] * E0[v_1,v_3] * E0[v_1,v_4] * E0[v_1,v_5] * E0[v_1,v_6] * E0[v_1,v_7] * E0[v_3,v_6] * E0[v_5,v_6]
+einsum:       a,b,c,d,e,f,g,h,ac,ad,ae,bc,bd,be,bf,bg,bh,dg,fg->
+ground truth: 553188
+vertices:     1134890
+operands:
+  E0     2-d  nnz 5975248
+  V13    1-d  nnz 45701
+  V14    1-d  nnz 45536
+  V16    1-d  nnz 45745
+  V18    1-d  nnz 45592
+  V2     1-d  nnz 45479
+  V3     1-d  nnz 45554
+  V6     1-d  nnz 45213
+  V7     1-d  nnz 45231
+
+==== after logic optimization (loop orderer input) ====
+#A#6921[#i#6346, #i#6349] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_158[#i#6346], MapJoin(mul, A_162[#i#6347], MapJoin(mul, A_163[#i#6349], MapJoin(mul, A_165[#i#6346, #i#6347], MapJoin(mul, A_165[#i#6346, #i#6349], A_165[#i#6347, #i#6349]))))), #i#6347)
+#A#6922[#i#6346, #i#6345] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6921[#i#6346, #i#6349], MapJoin(mul, A_160[#i#6345], MapJoin(mul, A_165[#i#6346, #i#6345], A_165[#i#6345, #i#6349]))), #i#6349)
+#A#6923[#i#6348, #i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_157[#i#6348], MapJoin(mul, #A#6922[#i#6346, #i#6345], A_165[#i#6348, #i#6345])), #i#6345)
+#A#6924[#i#6348, #i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6923[#i#6348, #i#6346], MapJoin(mul, A_161[#i#6344], MapJoin(mul, A_165[#i#6348, #i#6344], A_165[#i#6346, #i#6344]))), #i#6344)
+#A#6925[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6924[#i#6348, #i#6346], MapJoin(mul, A_159[#i#6343], MapJoin(mul, A_165[#i#6348, #i#6343], A_165[#i#6346, #i#6343]))), #i#6343, #i#6348)
+#A#6926[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6925[#i#6346], MapJoin(mul, A_164[#i#6350], A_165[#i#6346, #i#6350])), #i#6346, #i#6350)
+A_78[] = #A#6926[]
+return A_78
+
+
+==== after loop ordering ====
+fuse(i_0):
+    fuse(i_1):
+        A_183[i_1, i_0] = A_165[i_0, i_1]
+fuse(#i#6346):
+    fuse(#i#6347):
+        fuse(#i#6349):
+            #A#6921[#i#6346, #i#6349] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_158[#i#6346], A_162[#i#6347], A_163[#i#6349], A_165[#i#6346, #i#6347], A_165[#i#6346, #i#6349], A_165[#i#6347, #i#6349]), #i#6347)
+fuse(#i#6346):
+    fuse(#i#6345):
+        fuse(#i#6349):
+            #A#6922[#i#6346, #i#6345] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6921[#i#6346, #i#6349], A_160[#i#6345], A_165[#i#6346, #i#6345], A_165[#i#6345, #i#6349]), #i#6349)
+fuse(i_0):
+    fuse(i_1):
+        #A#6922_3[i_1, i_0] = #A#6922[i_0, i_1]
+fuse(#i#6348):
+    fuse(#i#6345):
+        fuse(#i#6346):
+            #A#6923[#i#6348, #i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_157[#i#6348], #A#6922_3[#i#6345, #i#6346], A_165[#i#6348, #i#6345]), #i#6345)
+fuse(#i#6348):
+    fuse(#i#6344):
+        fuse(#i#6346):
+            #A#6924[#i#6348, #i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6923[#i#6348, #i#6346], A_161[#i#6344], A_165[#i#6348, #i#6344], A_183[#i#6344, #i#6346]), #i#6344)
+fuse(#i#6348):
+    fuse(#i#6343):
+        fuse(#i#6346):
+            #A#6925[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6924[#i#6348, #i#6346], A_159[#i#6343], A_165[#i#6348, #i#6343], A_183[#i#6343, #i#6346]), #i#6343, #i#6348)
+fuse(#i#6346):
+    fuse(#i#6350):
+        #A#6926[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6925[#i#6346], A_164[#i#6350], A_165[#i#6346, #i#6350]), #i#6346, #i#6350)
+return #A#6926
+
+
+==== after workspacer (formatter input) ====
+fuse(#i#6350):
+    A_164_copy[#i#6350] = A_164[#i#6350]
+fuse(#i#6343):
+    A_159_copy[#i#6343] = A_159[#i#6343]
+fuse(#i#6344):
+    A_161_copy[#i#6344] = A_161[#i#6344]
+fuse(#i#6345):
+    A_160_copy[#i#6345] = A_160[#i#6345]
+fuse(#i#6349):
+    A_163_copy[#i#6349] = A_163[#i#6349]
+fuse(#i#6347):
+    A_162_copy[#i#6347] = A_162[#i#6347]
+fuse(i_0):
+    fuse(i_1):
+        A_183[i_1, i_0] = A_165[i_0, i_1]
+fuse(#i#6346):
+    fuse(#i#6347):
+        fuse(#i#6349):
+            #A#6921_ws(#i#6346)[#i#6349] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_158[#i#6346], A_162_copy[#i#6347], A_163_copy[#i#6349], A_165[#i#6346, #i#6347], A_165[#i#6346, #i#6349], A_165[#i#6347, #i#6349]), #i#6347)
+    fuse(#i#6349):
+        #A#6921[#i#6346, #i#6349] = #A#6921_ws(#i#6346)[#i#6349]
+fuse(#i#6346):
+    fuse(#i#6345):
+        fuse(#i#6349):
+            #A#6922_acc(#i#6346, #i#6345)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6921[#i#6346, #i#6349], A_160_copy[#i#6345], A_165[#i#6346, #i#6345], A_165[#i#6345, #i#6349]), #i#6349)
+        #A#6922[#i#6346, #i#6345] = #A#6922_acc(#i#6346, #i#6345)[]
+fuse(i_0):
+    fuse(i_1):
+        #A#6922_3[i_1, i_0] = #A#6922[i_0, i_1]
+fuse(#i#6348):
+    fuse(#i#6345):
+        fuse(#i#6346):
+            #A#6923_ws(#i#6348)[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_157[#i#6348], #A#6922_3[#i#6345, #i#6346], A_165[#i#6348, #i#6345]), #i#6345)
+    fuse(#i#6346):
+        #A#6923[#i#6348, #i#6346] = #A#6923_ws(#i#6348)[#i#6346]
+fuse(#i#6348):
+    fuse(#i#6344):
+        fuse(#i#6346):
+            #A#6924_ws(#i#6348)[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6923[#i#6348, #i#6346], A_161_copy[#i#6344], A_165[#i#6348, #i#6344], A_183[#i#6344, #i#6346]), #i#6344)
+    fuse(#i#6346):
+        #A#6924[#i#6348, #i#6346] = #A#6924_ws(#i#6348)[#i#6346]
+fuse(#i#6348):
+    fuse(#i#6343):
+        fuse(#i#6346):
+            #A#6925[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6924[#i#6348, #i#6346], A_159_copy[#i#6343], A_165[#i#6348, #i#6343], A_183[#i#6343, #i#6346]), #i#6343, #i#6348)
+fuse(#i#6346):
+    fuse(#i#6350):
+        #A#6926_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6925[#i#6346], A_164_copy[#i#6350], A_165[#i#6346, #i#6350]), #i#6346, #i#6350)
+#A#6926[] = #A#6926_acc()[]
+return #A#6926
+
+
+==== after formatting + protocols (compiler input) ====
+fuse(#i#6350):
+    A_164_copy[#i#6350] = A_164[walk(#i#6350)]
+fuse(#i#6343):
+    A_159_copy[#i#6343] = A_159[walk(#i#6343)]
+fuse(#i#6344):
+    A_161_copy[#i#6344] = A_161[walk(#i#6344)]
+fuse(#i#6345):
+    A_160_copy[#i#6345] = A_160[walk(#i#6345)]
+fuse(#i#6349):
+    A_163_copy[#i#6349] = A_163[walk(#i#6349)]
+fuse(#i#6347):
+    A_162_copy[#i#6347] = A_162[walk(#i#6347)]
+fuse(i_0):
+    fuse(i_1):
+        A_183[i_1, i_0] = A_165[follow(i_0), walk(i_1)]
+fuse(#i#6346):
+    fuse(#i#6347):
+        fuse(#i#6349):
+            #A#6921_ws(#i#6346)[#i#6349] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_158[walk(#i#6346)], A_162_copy[follow(#i#6347)], A_163_copy[follow(#i#6349)], A_165[follow(#i#6346), walk(#i#6347)], A_165[follow(#i#6346), walk(#i#6349)], A_165[follow(#i#6347), walk(#i#6349)]), #i#6347)
+    fuse(#i#6349):
+        #A#6921[#i#6346, #i#6349] = #A#6921_ws(#i#6346)[walk(#i#6349)]
+fuse(#i#6346):
+    fuse(#i#6345):
+        fuse(#i#6349):
+            #A#6922_acc(#i#6346, #i#6345)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6921[walk(#i#6346), walk(#i#6349)], A_160_copy[follow(#i#6345)], A_165[follow(#i#6346), walk(#i#6345)], A_165[follow(#i#6345), walk(#i#6349)]), #i#6349)
+        #A#6922[#i#6346, #i#6345] = Aggregate(overwrite, np.float64(0.0), MapJoin(drop_fill(np.float64(0.0)), #A#6922_acc(#i#6346, #i#6345)[]), )
+fuse(i_0):
+    fuse(i_1):
+        #A#6922_3[i_1, i_0] = #A#6922[walk(i_0), walk(i_1)]
+fuse(#i#6348):
+    fuse(#i#6345):
+        fuse(#i#6346):
+            #A#6923_ws(#i#6348)[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_157[walk(#i#6348)], #A#6922_3[follow(#i#6345), walk(#i#6346)], A_165[follow(#i#6348), walk(#i#6345)]), #i#6345)
+    fuse(#i#6346):
+        #A#6923[#i#6348, #i#6346] = #A#6923_ws(#i#6348)[walk(#i#6346)]
+fuse(#i#6348):
+    fuse(#i#6344):
+        fuse(#i#6346):
+            #A#6924_ws(#i#6348)[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6923[walk(#i#6348), walk(#i#6346)], A_161_copy[follow(#i#6344)], A_165[follow(#i#6348), walk(#i#6344)], A_183[follow(#i#6344), walk(#i#6346)]), #i#6344)
+    fuse(#i#6346):
+        #A#6924[#i#6348, #i#6346] = #A#6924_ws(#i#6348)[walk(#i#6346)]
+fuse(#i#6348):
+    fuse(#i#6343):
+        fuse(#i#6346):
+            #A#6925[#i#6346] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6924[walk(#i#6348), follow(#i#6346)], A_159_copy[follow(#i#6343)], A_165[follow(#i#6348), walk(#i#6343)], A_183[follow(#i#6343), walk(#i#6346)]), #i#6343, #i#6348)
+fuse(#i#6346):
+    fuse(#i#6350):
+        #A#6926_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, #A#6925[walk(#i#6346)], A_164_copy[follow(#i#6350)], A_165[follow(#i#6346), walk(#i#6350)]), #i#6346, #i#6350)
+#A#6926[] = #A#6926_acc()[]
+return #A#6926
+
+
+formats:
+  A_157            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_158            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_159            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_160            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_161            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_162            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_163            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_164            FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_165            FiberTensorFType(DenseLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6922_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  #A#6926_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  A_164_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_159_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_161_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_160_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_163_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_162_copy       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_183            FiberTensorFType(DenseLevelFType(SparseHashLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6921_ws       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#6921          FiberTensorFType(SparseListLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6922          FiberTensorFType(SparseListLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6922_3        FiberTensorFType(DenseLevelFType(SparseHashLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6923_ws       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#6923          FiberTensorFType(SparseListLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6924_ws       FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#6924          FiberTensorFType(SparseListLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#6925          FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#6926          FiberTensorFType(ElementLevelFType(fv=0.0))
+
+==== measured ====
+  status         ok
+  result         553188.0
+  first_s        110.20629451196874
+  plan_total_s   82.12613628595136
+  stats_s        1.3432315279496834
+  logic_s        2.627733052999247
+  loop_s         2.0041298290598206
+  workspace_s    30.99586984195048
+  lower_s        21.01290227699792
+  exec_median_s  0.8083583299885504
+  exec_samples   0.807269;1.37323;0.802203;0.810962;0.808358

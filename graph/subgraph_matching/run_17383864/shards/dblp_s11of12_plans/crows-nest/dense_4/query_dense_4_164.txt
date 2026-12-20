@@ -1,0 +1,84 @@
+# dblp dense_4/query_dense_4_164
+# config: crows-nest (galley-bfs/bfs/cost/lp+uniform/ws)
+# finch-tensor 0.9.0 80b85d6363aa69d6d51b675d0efdedbefc677d2d @ 80b85d6363
+
+query:        S[] += V14[v_0] * V4[v_1] * V13[v_2] * V14[v_3] * E0[v_0,v_1] * E0[v_0,v_2] * E0[v_0,v_3] * E0[v_1,v_2] * E0[v_1,v_3] * E0[v_2,v_3]
+einsum:       a,b,c,d,ab,ac,ad,bc,bd,cd->
+ground truth: 11676
+vertices:     317080
+operands:
+  E0     2-d  nnz 2099732
+  V13    1-d  nnz 21474
+  V14    1-d  nnz 21255
+  V4     1-d  nnz 21068
+
+==== after logic optimization (loop orderer input) ====
+#A#1476[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_85[#i#1436], MapJoin(mul, A_86[#i#1433], MapJoin(mul, A_87[#i#1435], MapJoin(mul, A_85[#i#1434], MapJoin(mul, A_88[#i#1436, #i#1433], MapJoin(mul, A_88[#i#1436, #i#1435], MapJoin(mul, A_88[#i#1436, #i#1434], MapJoin(mul, A_88[#i#1433, #i#1435], MapJoin(mul, A_88[#i#1433, #i#1434], A_88[#i#1435, #i#1434]))))))))), #i#1433, #i#1434, #i#1435, #i#1436)
+A_42[] = #A#1476[]
+return A_42
+
+
+==== after loop ordering ====
+fuse(#i#1436):
+    fuse(#i#1433):
+        fuse(#i#1435):
+            fuse(#i#1434):
+                #A#1476[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_85[#i#1436], A_86[#i#1433], A_87[#i#1435], A_85[#i#1434], A_88[#i#1436, #i#1433], A_88[#i#1436, #i#1435], A_88[#i#1436, #i#1434], A_88[#i#1433, #i#1435], A_88[#i#1433, #i#1434], A_88[#i#1435, #i#1434]), #i#1433, #i#1434, #i#1435, #i#1436)
+return #A#1476
+
+
+==== after workspacer (formatter input) ====
+fuse(#i#1435):
+    A_87_copy[#i#1435] = A_87[#i#1435]
+fuse(#i#1433):
+    A_86_copy[#i#1433] = A_86[#i#1433]
+fuse(#i#1436):
+    A_85_copy[#i#1436] = A_85[#i#1436]
+fuse(#i#1436):
+    fuse(#i#1433):
+        fuse(#i#1435):
+            fuse(#i#1434):
+                #A#1476_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_85_copy[#i#1436], A_86_copy[#i#1433], A_87_copy[#i#1435], A_85_copy[#i#1434], A_88[#i#1436, #i#1433], A_88[#i#1436, #i#1435], A_88[#i#1436, #i#1434], A_88[#i#1433, #i#1435], A_88[#i#1433, #i#1434], A_88[#i#1435, #i#1434]), #i#1433, #i#1434, #i#1435, #i#1436)
+#A#1476[] = #A#1476_acc()[]
+return #A#1476
+
+
+==== after formatting + protocols (compiler input) ====
+fuse(#i#1435):
+    A_87_copy[#i#1435] = A_87[walk(#i#1435)]
+fuse(#i#1433):
+    A_86_copy[#i#1433] = A_86[walk(#i#1433)]
+fuse(#i#1436):
+    A_85_copy[#i#1436] = A_85[walk(#i#1436)]
+fuse(#i#1436):
+    fuse(#i#1433):
+        fuse(#i#1435):
+            fuse(#i#1434):
+                #A#1476_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_85_copy[walk(#i#1436)], A_86_copy[follow(#i#1433)], A_87_copy[follow(#i#1435)], A_85_copy[follow(#i#1434)], A_88[follow(#i#1436), walk(#i#1433)], A_88[follow(#i#1436), walk(#i#1435)], A_88[follow(#i#1436), walk(#i#1434)], A_88[follow(#i#1433), walk(#i#1435)], A_88[follow(#i#1433), walk(#i#1434)], A_88[follow(#i#1435), walk(#i#1434)]), #i#1433, #i#1434, #i#1435, #i#1436)
+#A#1476[] = #A#1476_acc()[]
+return #A#1476
+
+
+formats:
+  A_85             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_86             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_87             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_88             FiberTensorFType(DenseLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#1476_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  A_87_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_86_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_85_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#1476          FiberTensorFType(ElementLevelFType(fv=0.0))
+
+==== measured ====
+  status         ok
+  result         11676.0
+  first_s        38.808512734016404
+  plan_total_s   25.0957686729962
+  stats_s        0.3175422130152583
+  logic_s        0.03674366796622053
+  loop_s         1.0740584090235643
+  workspace_s    14.925599707989022
+  lower_s        7.008713693998288
+  exec_median_s  0.019541033019777387
+  exec_samples   0.0206708;0.0196727;0.0194353;0.0195374;0.019541

@@ -1,0 +1,4 @@
+exec_median_s: system / galley.jl (below 1: system is faster)
+system                           dataset/family            n  paired          95% CI  median  faster  penal.  statuses
+crows-nest                       dblp/dense_4             60   0.189 [0.142, 0.253]   0.094   59/60   0.189  {'ok': 60} vs {'ok': 60}
+crows-nest                       dblp/sparse_8            59   0.212 [0.152, 0.307]   0.168   50/59   0.187  {'ok': 60} vs {'ok': 59, 'crash': 1}

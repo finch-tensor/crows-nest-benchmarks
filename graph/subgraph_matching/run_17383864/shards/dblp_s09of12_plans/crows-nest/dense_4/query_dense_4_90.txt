@@ -1,0 +1,92 @@
+# dblp dense_4/query_dense_4_90
+# config: crows-nest (galley-bfs/bfs/cost/lp+uniform/ws)
+# finch-tensor 0.9.0 80b85d6363aa69d6d51b675d0efdedbefc677d2d @ 80b85d6363
+
+query:        S[] += V9[v_0] * V7[v_1] * V11[v_2] * V5[v_3] * E0[v_0,v_1] * E0[v_1,v_2] * E0[v_1,v_3] * E0[v_2,v_3]
+einsum:       a,b,c,d,ab,bc,bd,cd->
+ground truth: 16127
+vertices:     317080
+operands:
+  E0     2-d  nnz 2099732
+  V11    1-d  nnz 20882
+  V5     1-d  nnz 21036
+  V7     1-d  nnz 20906
+  V9     1-d  nnz 21207
+
+==== after logic optimization (loop orderer input) ====
+#A#5330[#i#5275] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_70[#i#5275], MapJoin(mul, A_71[#i#5274], MapJoin(mul, A_72[#i#5273], MapJoin(mul, A_73[#i#5275, #i#5274], MapJoin(mul, A_73[#i#5275, #i#5273], A_73[#i#5274, #i#5273]))))), #i#5273, #i#5274)
+#A#5331[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_69[#i#5272], MapJoin(mul, #A#5330[#i#5275], A_73[#i#5272, #i#5275])), #i#5272, #i#5275)
+A_34[] = #A#5331[]
+return A_34
+
+
+==== after loop ordering ====
+fuse(#i#5275):
+    fuse(#i#5274):
+        fuse(#i#5273):
+            #A#5330[#i#5275] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_70[#i#5275], A_71[#i#5274], A_72[#i#5273], A_73[#i#5275, #i#5274], A_73[#i#5275, #i#5273], A_73[#i#5274, #i#5273]), #i#5273, #i#5274)
+fuse(#i#5272):
+    fuse(#i#5275):
+        #A#5331[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_69[#i#5272], #A#5330[#i#5275], A_73[#i#5272, #i#5275]), #i#5272, #i#5275)
+return #A#5331
+
+
+==== after workspacer (formatter input) ====
+fuse(#i#5273):
+    A_72_copy[#i#5273] = A_72[#i#5273]
+fuse(#i#5274):
+    A_71_copy[#i#5274] = A_71[#i#5274]
+fuse(#i#5275):
+    fuse(#i#5274):
+        fuse(#i#5273):
+            #A#5330_acc(#i#5275)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_70[#i#5275], A_71_copy[#i#5274], A_72_copy[#i#5273], A_73[#i#5275, #i#5274], A_73[#i#5275, #i#5273], A_73[#i#5274, #i#5273]), #i#5273, #i#5274)
+    #A#5330[#i#5275] = #A#5330_acc(#i#5275)[]
+fuse(#i#5272):
+    fuse(#i#5275):
+        #A#5331_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_69[#i#5272], #A#5330[#i#5275], A_73[#i#5272, #i#5275]), #i#5272, #i#5275)
+#A#5331[] = #A#5331_acc()[]
+return #A#5331
+
+
+==== after formatting + protocols (compiler input) ====
+fuse(#i#5273):
+    A_72_copy[#i#5273] = A_72[walk(#i#5273)]
+fuse(#i#5274):
+    A_71_copy[#i#5274] = A_71[walk(#i#5274)]
+fuse(#i#5275):
+    fuse(#i#5274):
+        fuse(#i#5273):
+            #A#5330_acc(#i#5275)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_70[walk(#i#5275)], A_71_copy[follow(#i#5274)], A_72_copy[follow(#i#5273)], A_73[follow(#i#5275), walk(#i#5274)], A_73[follow(#i#5275), walk(#i#5273)], A_73[follow(#i#5274), walk(#i#5273)]), #i#5273, #i#5274)
+    #A#5330[#i#5275] = Aggregate(overwrite, np.float64(0.0), MapJoin(drop_fill(np.float64(0.0)), #A#5330_acc(#i#5275)[]), )
+fuse(#i#5272):
+    fuse(#i#5275):
+        #A#5331_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_69[walk(#i#5272)], #A#5330[follow(#i#5275)], A_73[follow(#i#5272), walk(#i#5275)]), #i#5272, #i#5275)
+#A#5331[] = #A#5331_acc()[]
+return #A#5331
+
+
+formats:
+  A_69             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_70             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_71             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_72             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_73             FiberTensorFType(DenseLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#5330_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  #A#5331_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  A_72_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  A_71_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#5330          FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#5331          FiberTensorFType(ElementLevelFType(fv=0.0))
+
+==== measured ====
+  status         ok
+  result         16127.0
+  first_s        12.503701033012476
+  plan_total_s   10.340237960976083
+  stats_s        0.3720968400593847
+  logic_s        0.07027184899197891
+  loop_s         0.40476297395071015
+  workspace_s    4.785387473995797
+  lower_s        3.3726905310177244
+  exec_median_s  0.015884108957834542
+  exec_samples   0.0181156;0.0164094;0.0158841;0.0157701;0.0157043

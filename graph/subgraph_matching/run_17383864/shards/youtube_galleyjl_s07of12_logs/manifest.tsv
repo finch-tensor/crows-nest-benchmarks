@@ -1,0 +1,11 @@
+graph	sgm	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/graph.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/dense_4/query_dense_4_12.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/dense_4/query_dense_4_152.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/dense_4/query_dense_4_192.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/dense_4/query_dense_4_42.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/dense_4/query_dense_4_82.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/sparse_8/query_sparse_8_12.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/sparse_8/query_sparse_8_152.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/sparse_8/query_sparse_8_192.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/sparse_8/query_sparse_8_42.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/youtube/queries/sparse_8/query_sparse_8_82.txt

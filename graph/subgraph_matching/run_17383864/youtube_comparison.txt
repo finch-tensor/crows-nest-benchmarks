@@ -1,0 +1,4 @@
+exec_median_s: system / galley.jl (below 1: system is faster)
+system                           dataset/family            n  paired          95% CI  median  faster  penal.  statuses
+crows-nest                       youtube/dense_4          60   0.261 [0.235, 0.289]   0.244   60/60   0.261  {'ok': 60} vs {'ok': 60}
+crows-nest                       youtube/sparse_8         60   0.247 [0.174, 0.348]   0.252   52/60   0.247  {'ok': 58, 'unchecked': 2} vs {'ok': 58, 'unchecked': 2}

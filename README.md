@@ -18,8 +18,8 @@ cd FinchLiteBenchmarks
 pixi install
 ```
 
-`pixi.lock` pins every package, including finch-tensor (0.8.1) and
-galley-jl-python (0.3.0), both released versions from PyPI, so all machines
+`pixi.lock` pins every package, including finch-tensor (a commit of its
+`wma/crows-nest` branch) and galley-jl-python (0.3.0, from PyPI), so all machines
 get the same environment. Julia is installed into the environment by
 juliacall the first time finch runs, with its packages in `.pixi/julia-depot`;
 nothing needs to be on your `PATH`.

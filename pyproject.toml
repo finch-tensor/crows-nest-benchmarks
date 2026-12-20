@@ -5,7 +5,7 @@ version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "finch-tensor==0.8.1",
+    "finch-tensor",
     "numpy",
     "scipy",
     "sparse",
@@ -42,7 +42,7 @@ pyinstrument = ">=5.1.3,<6"
 py-spy = ">=0.4.2,<0.5"
 
 [tool.pixi.pypi-dependencies]
-finch-tensor = { version = "==0.8.1", extras = ["julia"] }
+finch-tensor = { git = "https://github.com/finch-tensor/finch-tensor.git", rev = "80b85d6363aa69d6d51b675d0efdedbefc677d2d", extras = ["julia"] }
 ssgetpy = ">=1.0rc2"
 gdown = ">=5.2"
 

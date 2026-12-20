@@ -17,7 +17,8 @@ export JULIA="julia +1.11"
 pixi install
 mkdir -p logs
 setup=$(mktemp -d)
-pixi run python -m $SG.subgraph_matching --dataset dblp --limit 1 --runs 1 --no-plans \
+echo "setting up: one query on each system (the first time, this installs Julia, Finch.jl and Galley.jl, which takes a while)"
+pixi run python -m $SG.subgraph_matching --dataset dblp --configs crows-nest --limit 1 --runs 1 --no-plans \
     --output "$setup/crowsnest.csv"
 pixi run python -m $SG.galley_jl_subgraph --dataset dblp --limit 1 --runs 1 \
     --output "$setup/galleyjl.csv"

@@ -9,7 +9,7 @@ import numpy as np
 import scipy.sparse as sps
 
 import finch as ft
-from finch.autoschedule import COMPILE_JULIA_GALLEY, LogicExecutor
+from finch.autoschedule import CROWS_NEST, LogicExecutor
 from finch.autoschedule.tensor_stats import DCStatsFactory, LPStatsFactory
 from finch.autoschedule.tensor_stats.memo_stats import MemoStatsFactory
 from finch.tensor.scalar import ConstantScalar
@@ -39,13 +39,17 @@ DTYPE = np.float32
 # into a dense copy from 7 norms on (~74x slower), so they stay float64.
 FEATURES_DTYPE = np.float64
 
-# The statistics COMPILE_JULIA_GALLEY's executor plans with: LP bounds by default,
-# or degree constraints, the preset's own.
-STATS = {"lp": LPStatsFactory, "dc": DCStatsFactory}
+# The statistics Crow's Nest plans with: its own, LpBound with uniform estimates
+# breaking its ties, by default; or LpBound alone, as the paper's first results
+# did, or degree constraints.
+STATS = {"crows-nest": None, "lp": LPStatsFactory, "dc": DCStatsFactory}
 
 
 def with_stats(preset, stats):
-    """A copy of preset whose executor plans with the named statistics."""
+    """A copy of preset whose executor plans with the named statistics, or preset
+    itself for its own."""
+    if STATS[stats] is None:
+        return preset
 
     def clone(stage):
         copied = copy.copy(stage)
@@ -60,7 +64,7 @@ def with_stats(preset, stats):
     return clone(preset)
 
 
-PRESET = with_stats(COMPILE_JULIA_GALLEY, "lp")
+PRESET = CROWS_NEST
 
 
 def random_csr(shape, density, seed):
@@ -221,12 +225,13 @@ def measure(name, function, inputs, parameter, writer, output):
 def run(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("graph/scripts/finch_result.csv"))
-    parser.add_argument("--stats", choices=sorted(STATS), default="lp",
-                        help="statistics the planner estimates sizes with (default: lp)")
+    parser.add_argument("--stats", choices=sorted(STATS), default="crows-nest",
+                        help="statistics the planner estimates sizes with "
+                             "(default: crows-nest, Crow's Nest's own)")
     isolated_runs.add_arguments(parser)
     args = parser.parse_args(argv)
     global PRESET
-    PRESET = with_stats(COMPILE_JULIA_GALLEY, args.stats)
+    PRESET = with_stats(CROWS_NEST, args.stats)
     specs = case_specs()
     if args.case is None:
         print(f"Planning with {args.stats} statistics", flush=True)

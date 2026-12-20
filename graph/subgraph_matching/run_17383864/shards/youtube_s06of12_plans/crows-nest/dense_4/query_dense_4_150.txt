@@ -1,0 +1,98 @@
+# youtube dense_4/query_dense_4_150
+# config: crows-nest (galley-bfs/bfs/cost/lp+uniform/ws)
+# finch-tensor 0.9.0 80b85d6363aa69d6d51b675d0efdedbefc677d2d @ 80b85d6363
+
+query:        S[] += V1[v_0] * V20[v_1] * V17[v_2] * V0[v_3] * E0[v_0,v_1] * E0[v_1,v_2] * E0[v_2,v_3]
+einsum:       a,b,c,d,ab,bc,cd->
+ground truth: 181812
+vertices:     1134890
+operands:
+  E0     2-d  nnz 5975248
+  V0     1-d  nnz 45314
+  V1     1-d  nnz 45502
+  V17    1-d  nnz 45135
+  V20    1-d  nnz 45120
+
+==== after logic optimization (loop orderer input) ====
+#A#1487[#i#1411] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_63[#i#1411], MapJoin(mul, A_64[#i#1412], A_65[#i#1411, #i#1412])), #i#1412)
+#A#1488[#i#1409] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_62[#i#1409], MapJoin(mul, #A#1487[#i#1411], A_65[#i#1409, #i#1411])), #i#1411)
+#A#1489[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_61[#i#1410], MapJoin(mul, #A#1488[#i#1409], A_65[#i#1410, #i#1409])), #i#1409, #i#1410)
+A_30[] = #A#1489[]
+return A_30
+
+
+==== after loop ordering ====
+fuse(#i#1411):
+    fuse(#i#1412):
+        #A#1487[#i#1411] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_63[#i#1411], A_64[#i#1412], A_65[#i#1411, #i#1412]), #i#1412)
+fuse(#i#1409):
+    fuse(#i#1411):
+        #A#1488[#i#1409] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_62[#i#1409], #A#1487[#i#1411], A_65[#i#1409, #i#1411]), #i#1411)
+fuse(#i#1410):
+    fuse(#i#1409):
+        #A#1489[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_61[#i#1410], #A#1488[#i#1409], A_65[#i#1410, #i#1409]), #i#1409, #i#1410)
+return #A#1489
+
+
+==== after workspacer (formatter input) ====
+fuse(#i#1412):
+    A_64_copy[#i#1412] = A_64[#i#1412]
+fuse(#i#1411):
+    fuse(#i#1412):
+        #A#1487_acc(#i#1411)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_63[#i#1411], A_64_copy[#i#1412], A_65[#i#1411, #i#1412]), #i#1412)
+    #A#1487[#i#1411] = #A#1487_acc(#i#1411)[]
+fuse(#i#1409):
+    fuse(#i#1411):
+        #A#1488_acc(#i#1409)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_62[#i#1409], #A#1487[#i#1411], A_65[#i#1409, #i#1411]), #i#1411)
+    #A#1488[#i#1409] = #A#1488_acc(#i#1409)[]
+fuse(#i#1410):
+    fuse(#i#1409):
+        #A#1489_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_61[#i#1410], #A#1488[#i#1409], A_65[#i#1410, #i#1409]), #i#1409, #i#1410)
+#A#1489[] = #A#1489_acc()[]
+return #A#1489
+
+
+==== after formatting + protocols (compiler input) ====
+fuse(#i#1412):
+    A_64_copy[#i#1412] = A_64[walk(#i#1412)]
+fuse(#i#1411):
+    fuse(#i#1412):
+        #A#1487_acc(#i#1411)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_63[walk(#i#1411)], A_64_copy[follow(#i#1412)], A_65[follow(#i#1411), walk(#i#1412)]), #i#1412)
+    #A#1487[#i#1411] = Aggregate(overwrite, np.float64(0.0), MapJoin(drop_fill(np.float64(0.0)), #A#1487_acc(#i#1411)[]), )
+fuse(#i#1409):
+    fuse(#i#1411):
+        #A#1488_acc(#i#1409)[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_62[walk(#i#1409)], #A#1487[follow(#i#1411)], A_65[follow(#i#1409), walk(#i#1411)]), #i#1411)
+    #A#1488[#i#1409] = Aggregate(overwrite, np.float64(0.0), MapJoin(drop_fill(np.float64(0.0)), #A#1488_acc(#i#1409)[]), )
+fuse(#i#1410):
+    fuse(#i#1409):
+        #A#1489_acc()[] = Aggregate(add, np.float64(0.0), MapJoin(mul, A_61[walk(#i#1410)], #A#1488[follow(#i#1409)], A_65[follow(#i#1410), walk(#i#1409)]), #i#1409, #i#1410)
+#A#1489[] = #A#1489_acc()[]
+return #A#1489
+
+
+formats:
+  A_61             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_62             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_63             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_64             FiberTensorFType(SparseListLevelFType(ElementLevelFType(fv=0.0)))
+  A_65             FiberTensorFType(DenseLevelFType(SparseListLevelFType(ElementLevelFType(fv=0.0))))
+  #A#1487_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  #A#1488_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  #A#1489_acc      FiberTensorFType(ElementLevelFType(fv=0.0))
+  A_64_copy        FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#1487          FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#1488          FiberTensorFType(SparseByteMapLevelFType(ElementLevelFType(fv=0.0)))
+  #A#1489          FiberTensorFType(ElementLevelFType(fv=0.0))
+
+==== measured ====
+  status         ok
+  result         181812.0
+  first_s        11.617480190005153
+  plan_total_s   8.155261998996139
+  stats_s        1.8151742490008473
+  logic_s        0.10873090400127694
+  loop_s         0.24452465894864872
+  workspace_s    2.487925819994416
+  lower_s        2.249443399021402
+  exec_median_s  0.025923167006112635
+  exec_samples   0.0284151;0.0260818;0.0258405;0.0259232;0.0251615

@@ -61,6 +61,7 @@ from finch.autoschedule.tensor_stats import (
     BlockedUniformStatsFactory,
     DCStatsFactory,
     FDStatsFactory,
+    HybridStatsFactory,
     LPStatsFactory,
     SamplingStatsFactory,
     UniformStatsFactory,
@@ -115,7 +116,19 @@ STATS = {
     # blocked uniform: a 5x5 grid of block nnz counts (block_count=5,
     # block_width=5), uniform within each block
     "bu": lambda: MemoStatsFactory(BlockedUniformStatsFactory()),
+    # LpBound weighted 95%, uniform 5%: summed, the uniform estimate breaks the
+    # ties of the bound, which can't tell apart plans of very different cost
+    # (lp+uniform); multiplied, it blends with it (lp*uniform)
+    "lp+uniform": lambda: _lp_uniform("arithmetic"),
+    "lp*uniform": lambda: _lp_uniform("geometric"),
 }
+
+
+def _lp_uniform(mode):
+    return HybridStatsFactory(
+        [(MemoStatsFactory(LPStatsFactory()), 0.95), (UniformStatsFactory(), 0.05)],
+        mode=mode,
+    )
 
 
 STAGES = ("stats", "logic", "loop", "workspace", "lower")
@@ -160,11 +173,11 @@ PRESETS = {
     "galley-cost": SchedulerConfig("galley-bfs", "bfs", "cost", "dc", workspace=True),
     # galley with LpBound statistics instead of degree constraints
     "galley-lp": SchedulerConfig("galley-bfs", "bfs", "galley", "lp", workspace=True),
-    # Crow's Nest, the config of the paper's subgraph-matching results
-    # (recorded there as galley-bfs/bfs/cost/lp/ws): galley-cost with LpBound
-    # statistics
+    # Crow's Nest: galley-cost with LpBound statistics, whose ties uniform
+    # estimates break. The paper's subgraph-matching results used LpBound alone
+    # (recorded there as galley-bfs/bfs/cost/lp/ws).
     "crows-nest": SchedulerConfig(
-        "galley-bfs", "bfs", "cost", "lp", workspace=True
+        "galley-bfs", "bfs", "cost", "lp+uniform", workspace=True
     ),
     # galley with sampling statistics instead of degree constraints
     "galley-sampling": SchedulerConfig(

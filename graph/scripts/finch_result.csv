@@ -1,176 +1,181 @@
 benchmark,density,active_k,repeat,seconds,implementation,workspaces
-sddmm,1e-05,,0,0.004005072638392448,,
-sddmm,1e-05,,1,0.0034863222390413284,,
-sddmm,1e-05,,2,0.0034789498895406723,,
-sddmm,1e-05,,3,0.003514803946018219,,
-sddmm,1e-05,,4,0.0035151559859514236,,
-sddmm,0.0001,,0,0.010305965319275856,,
-sddmm,0.0001,,1,0.01007390208542347,,
-sddmm,0.0001,,2,0.01004684530198574,,
-sddmm,0.0001,,3,0.010873882099986076,,
-sddmm,0.0001,,4,0.010183405131101608,,
-sddmm,0.001,,0,0.00834633968770504,,
-sddmm,0.001,,1,0.00788925215601921,,
-sddmm,0.001,,2,0.00777139887213707,,
-sddmm,0.001,,3,0.008698707446455956,,
-sddmm,0.001,,4,0.007998419925570488,,
-sddmm,0.01,,0,0.045435190200805664,,
-sddmm,0.01,,1,0.05572224408388138,,
-sddmm,0.01,,2,0.049516936764121056,,
-sddmm,0.01,,3,0.05191860534250736,,
-sddmm,0.01,,4,0.05244916491210461,,
-chain,1e-06,,0,0.004887072369456291,,
-chain,1e-06,,1,0.0047446731477975845,,
-chain,1e-06,,2,0.0047861915081739426,,
-chain,1e-06,,3,0.004792351275682449,,
-chain,1e-06,,4,0.004769904538989067,,
-chain,1e-05,,0,0.012753460556268692,,
-chain,1e-05,,1,0.012639893218874931,,
-chain,1e-05,,2,0.025787480175495148,,
-chain,1e-05,,3,0.013235138729214668,,
-chain,1e-05,,4,0.012547604739665985,,
-chain,0.0001,,0,0.02624906413257122,,
-chain,0.0001,,1,0.02652190998196602,,
-chain,0.0001,,2,0.02637738361954689,,
-chain,0.0001,,3,0.026416372507810593,,
-chain,0.0001,,4,0.026350820437073708,,
-chain,0.001,,0,0.10113232769072056,,
-chain,0.001,,1,0.10150603763759136,,
-chain,0.001,,2,0.10088636167347431,,
-chain,0.001,,3,0.10415174067020416,,
-chain,0.001,,4,0.10595443844795227,,
-chain,0.01,,0,0.6774488929659128,,
-chain,0.01,,1,0.6763884164392948,,
-chain,0.01,,2,0.6764707826077938,,
-chain,0.01,,3,0.678469356149435,,
-chain,0.01,,4,0.6782768405973911,,
-gustavson,,1,0,0.0503672044724226,Workspace enabled,enabled
-gustavson,,1,1,0.05133727937936783,Workspace enabled,enabled
-gustavson,,1,2,0.2870351206511259,Workspace enabled,enabled
-gustavson,,1,3,0.05060490034520626,Workspace enabled,enabled
-gustavson,,1,4,0.051804207265377045,Workspace enabled,enabled
-outer,,1,0,0.016909925267100334,Workspace disabled,disabled
-outer,,1,1,0.01702498458325863,Workspace disabled,disabled
-outer,,1,2,0.01705336570739746,Workspace disabled,disabled
-outer,,1,3,0.017255283892154694,Workspace disabled,disabled
-outer,,1,4,0.01707000657916069,Workspace disabled,disabled
-gustavson,,4,0,0.05107552371919155,Workspace enabled,enabled
-gustavson,,4,1,0.08677168935537338,Workspace enabled,enabled
-gustavson,,4,2,0.05007224529981613,Workspace enabled,enabled
-gustavson,,4,3,0.05040095001459122,Workspace enabled,enabled
-gustavson,,4,4,0.1048656739294529,Workspace enabled,enabled
-outer,,4,0,0.017238371074199677,Workspace disabled,disabled
-outer,,4,1,0.017171891406178474,Workspace disabled,disabled
-outer,,4,2,0.017292262986302376,Workspace disabled,disabled
-outer,,4,3,0.01712827943265438,Workspace disabled,disabled
-outer,,4,4,0.01717682182788849,Workspace disabled,disabled
-gustavson,,16,0,0.3199105393141508,Workspace enabled,enabled
-gustavson,,16,1,0.050023140385746956,Workspace enabled,enabled
-gustavson,,16,2,0.04977552779018879,Workspace enabled,enabled
-gustavson,,16,3,0.04966720566153526,Workspace enabled,enabled
-gustavson,,16,4,0.049212247133255005,Workspace enabled,enabled
-outer,,16,0,0.017044227570295334,Workspace disabled,disabled
-outer,,16,1,0.017088325694203377,Workspace disabled,disabled
-outer,,16,2,0.017105573788285255,Workspace disabled,disabled
-outer,,16,3,0.01710173301398754,Workspace disabled,disabled
-outer,,16,4,0.01706424541771412,Workspace disabled,disabled
-gustavson,,64,0,0.04882895387709141,Workspace enabled,enabled
-gustavson,,64,1,0.04968917556107044,Workspace enabled,enabled
-gustavson,,64,2,0.09783729910850525,Workspace enabled,enabled
-gustavson,,64,3,0.049702709540724754,Workspace enabled,enabled
-gustavson,,64,4,0.049562808126211166,Workspace enabled,enabled
-outer,,64,0,0.017633941024541855,Workspace disabled,disabled
-outer,,64,1,0.017689716070890427,Workspace disabled,disabled
-outer,,64,2,0.01763857901096344,Workspace disabled,disabled
-outer,,64,3,0.017769187688827515,Workspace disabled,disabled
-outer,,64,4,0.017856547608971596,Workspace disabled,disabled
-gustavson,,256,0,0.051543375477194786,Workspace enabled,enabled
-gustavson,,256,1,0.05119019374251366,Workspace enabled,enabled
-gustavson,,256,2,0.051673904061317444,Workspace enabled,enabled
-gustavson,,256,3,0.06308250688016415,Workspace enabled,enabled
-gustavson,,256,4,0.051678143441677094,Workspace enabled,enabled
-outer,,256,0,0.020773688331246376,Workspace disabled,disabled
-outer,,256,1,0.02046808786690235,Workspace disabled,disabled
-outer,,256,2,0.02108055166900158,Workspace disabled,disabled
-outer,,256,3,0.02068197727203369,Workspace disabled,disabled
-outer,,256,4,0.020480744540691376,Workspace disabled,disabled
-gustavson,,1024,0,0.05532918684184551,Workspace enabled,enabled
-gustavson,,1024,1,0.05672198534011841,Workspace enabled,enabled
-gustavson,,1024,2,0.31923449598252773,Workspace enabled,enabled
-gustavson,,1024,3,0.056726669892668724,Workspace enabled,enabled
-gustavson,,1024,4,0.05626438371837139,Workspace enabled,enabled
-outer,,1024,0,0.03210096247494221,Workspace disabled,disabled
-outer,,1024,1,0.03282697685062885,Workspace disabled,disabled
-outer,,1024,2,0.03591635823249817,Workspace disabled,disabled
-outer,,1024,3,0.03533440828323364,Workspace disabled,disabled
-outer,,1024,4,0.03548483923077583,Workspace disabled,disabled
-gustavson,,4096,0,0.07157412357628345,Workspace enabled,enabled
-gustavson,,4096,1,0.1146022342145443,Workspace enabled,enabled
-gustavson,,4096,2,0.07598597928881645,Workspace enabled,enabled
-gustavson,,4096,3,0.08008815906941891,Workspace enabled,enabled
-gustavson,,4096,4,0.08072761259973049,Workspace enabled,enabled
-outer,,4096,0,0.10142306238412857,Workspace disabled,disabled
-outer,,4096,1,0.10268709249794483,Workspace disabled,disabled
-outer,,4096,2,0.11263937689363956,Workspace disabled,disabled
-outer,,4096,3,0.09030397981405258,Workspace disabled,disabled
-outer,,4096,4,0.088122533634305,Workspace disabled,disabled
-gustavson,,16384,0,0.14333280734717846,Workspace enabled,enabled
-gustavson,,16384,1,0.15338413417339325,Workspace enabled,enabled
-gustavson,,16384,2,0.15529374405741692,Workspace enabled,enabled
-gustavson,,16384,3,0.15461971424520016,Workspace enabled,enabled
-gustavson,,16384,4,0.15449286811053753,Workspace enabled,enabled
-outer,,16384,0,0.5386363584548235,Workspace disabled,disabled
-outer,,16384,1,0.6231232695281506,Workspace disabled,disabled
-outer,,16384,2,0.6806967239826918,Workspace disabled,disabled
-outer,,16384,3,0.8710261527448893,Workspace disabled,disabled
-outer,,16384,4,0.5479894150048494,Workspace disabled,disabled
-gustavson,,65536,0,0.5711886156350374,Workspace enabled,enabled
-gustavson,,65536,1,0.5537075698375702,Workspace enabled,enabled
-gustavson,,65536,2,0.5740537885576487,Workspace enabled,enabled
-gustavson,,65536,3,0.5935267955064774,Workspace enabled,enabled
-gustavson,,65536,4,0.8337892889976501,Workspace enabled,enabled
-outer,,65536,0,2.0558413211256266,Workspace disabled,disabled
-outer,,65536,1,1.7768970057368279,Workspace disabled,disabled
-outer,,65536,2,1.9625775590538979,Workspace disabled,disabled
-outer,,65536,3,1.7516793962568045,Workspace disabled,disabled
-outer,,65536,4,2.0702226012945175,Workspace disabled,disabled
-features_1,0.01,,0,0.017596660181879997,,
-features_1,0.01,,1,0.017105702310800552,,
-features_1,0.01,,2,0.017236338928341866,,
-features_1,0.01,,3,0.017102550715208054,,
-features_1,0.01,,4,0.017351794987916946,,
-features_2,0.01,,0,0.018929598852992058,,
-features_2,0.01,,1,0.01867051236331463,,
-features_2,0.01,,2,0.01911294274032116,,
-features_2,0.01,,3,0.01871398463845253,,
-features_2,0.01,,4,0.0187484472990036,,
-features_3,0.01,,0,0.022032836452126503,,
-features_3,0.01,,1,0.021625284105539322,,
-features_3,0.01,,2,0.02127200737595558,,
-features_3,0.01,,3,0.02117093652486801,,
-features_3,0.01,,4,0.021213863044977188,,
-features_4,0.01,,0,0.02279568463563919,,
-features_4,0.01,,1,0.02240656316280365,,
-features_4,0.01,,2,0.02234947681427002,,
-features_4,0.01,,3,0.022515619173645973,,
-features_4,0.01,,4,0.022472916170954704,,
-features_5,0.01,,0,0.025101274251937866,,
-features_5,0.01,,1,0.02460077963769436,,
-features_5,0.01,,2,0.025045882910490036,,
-features_5,0.01,,3,0.02456124685704708,,
-features_5,0.01,,4,0.024624653160572052,,
-features_6,0.01,,0,0.02602660097181797,,
-features_6,0.01,,1,0.025753863155841827,,
-features_6,0.01,,2,0.025925640016794205,,
-features_6,0.01,,3,0.02548343315720558,,
-features_6,0.01,,4,0.0260758139193058,,
-features_7,0.01,,0,0.029046574607491493,,
-features_7,0.01,,1,0.0292798038572073,,
-features_7,0.01,,2,0.029204316437244415,,
-features_7,0.01,,3,0.028902379795908928,,
-features_7,0.01,,4,0.029059790074825287,,
-features_8,0.01,,0,0.031127572059631348,,
-features_8,0.01,,1,0.0311947762966156,,
-features_8,0.01,,2,0.031128067523241043,,
-features_8,0.01,,3,0.03074970468878746,,
-features_8,0.01,,4,0.031082646921277046,,
+sddmm,0.001,,0,0.04339730297215283,,
+sddmm,0.001,,1,0.04148512700339779,,
+sddmm,0.001,,2,0.04274020198499784,,
+sddmm,0.001,,3,0.041325384052470326,,
+sddmm,0.001,,4,0.04090395901584998,,
+sddmm,0.003,,0,0.07272590004140511,,
+sddmm,0.003,,1,0.06858955102507025,,
+sddmm,0.003,,2,0.06856695999158546,,
+sddmm,0.003,,3,0.0685297489981167,,
+sddmm,0.003,,4,0.06855592096690089,,
+sddmm,0.01,,0,0.17098400898976251,,
+sddmm,0.01,,1,0.17055386101128533,,
+sddmm,0.01,,2,0.17333119397517294,,
+sddmm,0.01,,3,0.1729453339939937,,
+sddmm,0.01,,4,0.17027596000116318,,
+sddmm,0.03,,0,0.46569964999798685,,
+sddmm,0.03,,1,0.46483869600342587,,
+sddmm,0.03,,2,0.4650504420278594,,
+sddmm,0.03,,3,0.464966295985505,,
+sddmm,0.03,,4,0.4649546750006266,,
+sddmm,0.1,,0,1.6917381879757158,,
+sddmm,0.1,,1,1.661717923998367,,
+sddmm,0.1,,2,1.6636607999680564,,
+sddmm,0.1,,3,1.6604185820324346,,
+sddmm,0.1,,4,1.6606923369690776,,
+chain,1e-06,,0,0.010371904005296528,,
+chain,1e-06,,1,0.00961299700429663,,
+chain,1e-06,,2,0.00959065998904407,,
+chain,1e-06,,3,0.009827830013819039,,
+chain,1e-06,,4,0.00962465099291876,,
+chain,1e-05,,0,0.033759834012016654,,
+chain,1e-05,,1,0.05448027397505939,,
+chain,1e-05,,2,0.027969409013167024,,
+chain,1e-05,,3,0.027501787000801414,,
+chain,1e-05,,4,0.02735813200706616,,
+chain,0.0001,,0,0.05946331500308588,,
+chain,0.0001,,1,0.05878797697369009,,
+chain,0.0001,,2,0.058670511993113905,,
+chain,0.0001,,3,0.05867690598824993,,
+chain,0.0001,,4,0.05870222602970898,,
+chain,0.001,,0,0.15147835802054033,,
+chain,0.001,,1,0.1501823790022172,,
+chain,0.001,,2,0.15117915102746338,,
+chain,0.001,,3,0.159751322993543,,
+chain,0.001,,4,0.15077136602485552,,
+chain,0.01,,0,1.4347036640392616,,
+chain,0.01,,1,1.3777769879670814,,
+chain,0.01,,2,1.7193503830349073,,
+chain,0.01,,3,1.3778615560149774,,
+chain,0.01,,4,1.3808294520131312,,
+gustavson,,1,0,0.023855920997448266,Workspace enabled,enabled
+gustavson,,1,1,0.023237706976942718,Workspace enabled,enabled
+gustavson,,1,2,0.023260999005287886,Workspace enabled,enabled
+gustavson,,1,3,0.023245164018590003,Workspace enabled,enabled
+gustavson,,1,4,0.023242472962010652,Workspace enabled,enabled
+outer,,1,0,0.021474629000294954,Workspace disabled,disabled
+outer,,1,1,0.020952304010279477,Workspace disabled,disabled
+outer,,1,2,0.020943543990142643,Workspace disabled,disabled
+outer,,1,3,0.020907177007757127,Workspace disabled,disabled
+outer,,1,4,0.020923012983985245,Workspace disabled,disabled
+gustavson,,4,0,0.021817142027430236,Workspace enabled,enabled
+gustavson,,4,1,0.021222575975116342,Workspace enabled,enabled
+gustavson,,4,2,0.021219071990344673,Workspace enabled,enabled
+gustavson,,4,3,0.021302012028172612,Workspace enabled,enabled
+gustavson,,4,4,0.021235909953247756,Workspace enabled,enabled
+outer,,4,0,0.0216938320081681,Workspace disabled,disabled
+outer,,4,1,0.021084303967654705,Workspace disabled,disabled
+outer,,4,2,0.021008572017308325,Workspace disabled,disabled
+outer,,4,3,0.021042770007625222,Workspace disabled,disabled
+outer,,4,4,0.021028859016951174,Workspace disabled,disabled
+gustavson,,16,0,0.022221200983040035,Workspace enabled,enabled
+gustavson,,16,1,0.021682159043848515,Workspace enabled,enabled
+gustavson,,16,2,0.02167403296334669,Workspace enabled,enabled
+gustavson,,16,3,0.021674901014193892,Workspace enabled,enabled
+gustavson,,16,4,0.02159676799783483,Workspace enabled,enabled
+outer,,16,0,0.022195418016053736,Workspace disabled,disabled
+outer,,16,1,0.021633719035889953,Workspace disabled,disabled
+outer,,16,2,0.02160862204618752,Workspace disabled,disabled
+outer,,16,3,0.021674570976756513,Workspace disabled,disabled
+outer,,16,4,0.02157861297018826,Workspace disabled,disabled
+gustavson,,64,0,0.024065953970421106,Workspace enabled,enabled
+gustavson,,64,1,0.023541253991425037,Workspace enabled,enabled
+gustavson,,64,2,0.023587687988765538,Workspace enabled,enabled
+gustavson,,64,3,0.023776362009812146,Workspace enabled,enabled
+gustavson,,64,4,0.023612699995283037,Workspace enabled,enabled
+outer,,64,0,0.023903696972411126,Workspace disabled,disabled
+outer,,64,1,0.023328537004999816,Workspace disabled,disabled
+outer,,64,2,0.0234262709855102,Workspace disabled,disabled
+outer,,64,3,0.023380763013847172,Workspace disabled,disabled
+outer,,64,4,0.023315151978749782,Workspace disabled,disabled
+gustavson,,256,0,0.03389883699128404,Workspace enabled,enabled
+gustavson,,256,1,0.03406455699587241,Workspace enabled,enabled
+gustavson,,256,2,0.03472352301469073,Workspace enabled,enabled
+gustavson,,256,3,0.03464162297314033,Workspace enabled,enabled
+gustavson,,256,4,0.03467120899586007,Workspace enabled,enabled
+outer,,256,0,0.03414027497638017,Workspace disabled,disabled
+outer,,256,1,0.03376061900053173,Workspace disabled,disabled
+outer,,256,2,0.034626615000888705,Workspace disabled,disabled
+outer,,256,3,0.03461698198225349,Workspace disabled,disabled
+outer,,256,4,0.034551629971247166,Workspace disabled,disabled
+gustavson,,1024,0,0.10359154298203066,Workspace enabled,enabled
+gustavson,,1024,1,0.0870295719942078,Workspace enabled,enabled
+gustavson,,1024,2,0.0864799459814094,Workspace enabled,enabled
+gustavson,,1024,3,0.09535905998200178,Workspace enabled,enabled
+gustavson,,1024,4,0.08590727002592757,Workspace enabled,enabled
+outer,,1024,0,0.07779385597677901,Workspace disabled,disabled
+outer,,1024,1,0.07215982099296525,Workspace disabled,disabled
+outer,,1024,2,0.07485709700267762,Workspace disabled,disabled
+outer,,1024,3,0.0723773009958677,Workspace disabled,disabled
+outer,,1024,4,0.07213563198456541,Workspace disabled,disabled
+gustavson,,4096,0,0.12648675101809204,Workspace enabled,enabled
+gustavson,,4096,1,0.1149712210171856,Workspace enabled,enabled
+gustavson,,4096,2,0.11546215496491641,Workspace enabled,enabled
+gustavson,,4096,3,0.12243206496350467,Workspace enabled,enabled
+gustavson,,4096,4,0.11595601600129157,Workspace enabled,enabled
+outer,,4096,0,0.6422308140317909,Workspace disabled,disabled
+outer,,4096,1,0.24907969299238175,Workspace disabled,disabled
+outer,,4096,2,0.24945265101268888,Workspace disabled,disabled
+outer,,4096,3,0.24912792799295858,Workspace disabled,disabled
+outer,,4096,4,0.2844842890044674,Workspace disabled,disabled
+gustavson,,16384,0,0.246223179041408,Workspace enabled,enabled
+gustavson,,16384,1,0.3114561609691009,Workspace enabled,enabled
+gustavson,,16384,2,0.5939955009962432,Workspace enabled,enabled
+gustavson,,16384,3,0.24816278996877372,Workspace enabled,enabled
+gustavson,,16384,4,0.24617720703827217,Workspace enabled,enabled
+outer,,16384,0,1.5657844639499672,Workspace disabled,disabled
+outer,,16384,1,1.2679807000095025,Workspace disabled,disabled
+outer,,16384,2,1.5570821349974722,Workspace disabled,disabled
+outer,,16384,3,1.1903097240137868,Workspace disabled,disabled
+outer,,16384,4,1.6067112919990905,Workspace disabled,disabled
+gustavson,,65536,0,0.8661127680097707,Workspace enabled,enabled
+gustavson,,65536,1,0.8722034899983555,Workspace enabled,enabled
+gustavson,,65536,2,0.8621705429977737,Workspace enabled,enabled
+gustavson,,65536,3,0.8694299240014516,Workspace enabled,enabled
+gustavson,,65536,4,0.8689667150028981,Workspace enabled,enabled
+outer,,65536,0,3.786829069023952,Workspace disabled,disabled
+outer,,65536,1,3.8307911040028557,Workspace disabled,disabled
+outer,,65536,2,3.8331572500173934,Workspace disabled,disabled
+outer,,65536,3,3.4263971190084703,Workspace disabled,disabled
+outer,,65536,4,3.8330560630420223,Workspace disabled,disabled
+features_1,0.01,,0,0.04981005098670721,,
+features_1,0.01,,1,0.0495472609763965,,
+features_1,0.01,,2,0.049513028003275394,,
+features_1,0.01,,3,0.04950749402632937,,
+features_1,0.01,,4,0.04953067802125588,,
+features_2,0.01,,0,0.1524500289815478,,
+features_2,0.01,,1,0.1522223919746466,,
+features_2,0.01,,2,0.152208907995373,,
+features_2,0.01,,3,0.15220004704315215,,
+features_2,0.01,,4,0.15213707101065665,,
+features_3,0.01,,0,0.13673148700036108,,
+features_3,0.01,,1,0.13653737300774083,,
+features_3,0.01,,2,0.13647749298252165,,
+features_3,0.01,,3,0.13639877800596878,,
+features_3,0.01,,4,0.1365120999980718,,
+features_4,0.01,,0,0.14998517202911898,,
+features_4,0.01,,1,0.1504512699902989,,
+features_4,0.01,,2,0.14974619797430933,,
+features_4,0.01,,3,0.14967567898565903,,
+features_4,0.01,,4,0.14997873699758202,,
+features_5,0.01,,0,0.18901695596287027,,
+features_5,0.01,,1,0.18868314399151132,,
+features_5,0.01,,2,0.1886386499973014,,
+features_5,0.01,,3,0.18866491899825633,,
+features_5,0.01,,4,0.18862286501098424,,
+features_6,0.01,,0,0.15164750500116497,,
+features_6,0.01,,1,0.1512037770007737,,
+features_6,0.01,,2,0.15155129204504192,,
+features_6,0.01,,3,0.15209567203419283,,
+features_6,0.01,,4,0.15156162000494078,,
+features_7,0.01,,0,0.17572248302167282,,
+features_7,0.01,,1,0.1752747920108959,,
+features_7,0.01,,2,0.17440025100950152,,
+features_7,0.01,,3,0.17465256003197283,,
+features_7,0.01,,4,0.17605615803040564,,
+features_8,0.01,,0,0.2189502600231208,,
+features_8,0.01,,1,0.21937763801543042,,
+features_8,0.01,,2,0.21938745700754225,,
+features_8,0.01,,3,0.21859911002684385,,
+features_8,0.01,,4,0.21922762802569196,,

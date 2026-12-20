@@ -1,0 +1,11 @@
+graph	sgm	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/graph.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/dense_4/query_dense_4_100.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/dense_4/query_dense_4_134.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/dense_4/query_dense_4_172.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/dense_4/query_dense_4_24.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/dense_4/query_dense_4_62.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/sparse_8/query_sparse_8_100.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/sparse_8/query_sparse_8_134.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/sparse_8/query_sparse_8_172.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/sparse_8/query_sparse_8_24.txt
+query	/storage/scratch1/7/wahrens6/FinchLiteBenchmarks/data/gcare/sgm/dblp/queries/sparse_8/query_sparse_8_62.txt

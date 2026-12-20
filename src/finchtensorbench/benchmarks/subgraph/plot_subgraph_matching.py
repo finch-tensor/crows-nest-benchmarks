@@ -76,7 +76,15 @@ DATASET_GAP = 0.6
 # as "Galley", as in the microbenchmark plots.
 SYSTEM = "Crow's Nest"
 JULIA_NAMES = {"galley.jl": "Galley"}
-STATS_NAMES = {"dc": "DC", "lp": "LP", "fd": "FD", "vp": "VP", "bu": "BU"}
+STATS_NAMES = {
+    "dc": "DC",
+    "lp": "LP",
+    "lp+uniform": "LP+U",
+    "lp*uniform": "LP*U",
+    "fd": "FD",
+    "vp": "VP",
+    "bu": "BU",
+}
 # The statistics of the presets of autoschedule.PRESETS, which runs record by
 # name (kept here so plotting doesn't import finch).
 PRESET_STATS = {
@@ -84,7 +92,7 @@ PRESET_STATS = {
     "galley": "dc",
     "galley-cost": "dc",
     "galley-lp": "lp",
-    "crows-nest": "lp",
+    "crows-nest": "lp+uniform",
     "galley-sampling": "sampling",
 }
 

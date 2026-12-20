@@ -71,7 +71,7 @@
     "LP": 3.372986,
     "Sampling_schlosser": 1.90394,
     "Sampling_sh3": 1.596695,
-    "Uniform": 199.133057,
+    "Uniform": 199.133009,
     "VP": 18.927003
   },
   "random_density": 0.001,
@@ -469,7 +469,7 @@
         },
         "Uniform": {
           "actual_nnz": 2099890,
-          "estimated_nnz": 12092023.297313,
+          "estimated_nnz": 12092023.331902,
           "q_error": 5.758408,
           "ratio": 5.758408
         },
@@ -619,7 +619,7 @@
         },
         "Uniform": {
           "actual_nnz": 994185,
-          "estimated_nnz": 995017.120137,
+          "estimated_nnz": 995017.120108,
           "q_error": 1.000837,
           "ratio": 1.000837
         },
@@ -669,7 +669,7 @@
         },
         "Uniform": {
           "actual_nnz": 9862035,
-          "estimated_nnz": 126210900.542169,
+          "estimated_nnz": 126210900.545486,
           "q_error": 12.797653,
           "ratio": 12.797653
         },
@@ -683,7 +683,7 @@
       "roadNet-PA": {
         "Blocked-Uniform": {
           "actual_nnz": 7238920,
-          "estimated_nnz": 8722365.67975,
+          "estimated_nnz": 8722365.679775,
           "q_error": 1.204926,
           "ratio": 1.204926
         },
@@ -719,9 +719,9 @@
         },
         "Uniform": {
           "actual_nnz": 7238920,
-          "estimated_nnz": 8717211.643587,
-          "q_error": 1.204214,
-          "ratio": 1.204214
+          "estimated_nnz": 8717195.524242,
+          "q_error": 1.204212,
+          "ratio": 1.204212
         },
         "VP": {
           "actual_nnz": 7238920,
@@ -733,7 +733,7 @@
       "soc-sign-epinions": {
         "Blocked-Uniform": {
           "actual_nnz": 47179746,
-          "estimated_nnz": 13720716.484087,
+          "estimated_nnz": 13720716.484089,
           "q_error": 3.438577,
           "ratio": 0.290818
         },
@@ -769,7 +769,7 @@
         },
         "Uniform": {
           "actual_nnz": 47179746,
-          "estimated_nnz": 5369098.156243,
+          "estimated_nnz": 5369098.250903,
           "q_error": 8.787276,
           "ratio": 0.113801
         },
@@ -785,7 +785,7 @@
       "Banded": {
         "Blocked-Uniform": {
           "actual_nnz": 3099760,
-          "estimated_nnz": 123924288.553799,
+          "estimated_nnz": 123924288.5538,
           "q_error": 39.978672,
           "ratio": 39.978672
         },
@@ -803,7 +803,7 @@
         },
         "LP": {
           "actual_nnz": 3099760,
-          "estimated_nnz": 133092289.999999,
+          "estimated_nnz": 133092290.0,
           "q_error": 42.936321,
           "ratio": 42.936321
         },
@@ -821,7 +821,7 @@
         },
         "Uniform": {
           "actual_nnz": 3099760,
-          "estimated_nnz": 132127981.448972,
+          "estimated_nnz": 132127981.821296,
           "q_error": 42.62523,
           "ratio": 42.62523
         },
@@ -971,7 +971,7 @@
         },
         "Uniform": {
           "actual_nnz": 9413084,
-          "estimated_nnz": 9471204.81468,
+          "estimated_nnz": 9471204.814373,
           "q_error": 1.006174,
           "ratio": 1.006174
         },
@@ -1021,7 +1021,7 @@
         },
         "Uniform": {
           "actual_nnz": 23516825,
-          "estimated_nnz": 2461120623.142261,
+          "estimated_nnz": 2461120623.159629,
           "q_error": 104.65361,
           "ratio": 104.65361
         },
@@ -1035,7 +1035,7 @@
       "roadNet-PA": {
         "Blocked-Uniform": {
           "actual_nnz": 14223847,
-          "estimated_nnz": 24684524.235374,
+          "estimated_nnz": 24684524.235412,
           "q_error": 1.735432,
           "ratio": 1.735432
         },
@@ -1053,7 +1053,7 @@
         },
         "LP": {
           "actual_nnz": 14223847,
-          "estimated_nnz": 33675222.0,
+          "estimated_nnz": 33675222.000001,
           "q_error": 2.367519,
           "ratio": 2.367519
         },
@@ -1071,9 +1071,9 @@
         },
         "Uniform": {
           "actual_nnz": 14223847,
-          "estimated_nnz": 24641449.58079,
-          "q_error": 1.732404,
-          "ratio": 1.732404
+          "estimated_nnz": 24641380.109601,
+          "q_error": 1.732399,
+          "ratio": 1.732399
         },
         "VP": {
           "actual_nnz": 14223847,
@@ -1085,7 +1085,7 @@
       "soc-sign-epinions": {
         "Blocked-Uniform": {
           "actual_nnz": 747652587,
-          "estimated_nnz": 226005276.2488,
+          "estimated_nnz": 226005276.248802,
           "q_error": 3.30812,
           "ratio": 0.302286
         },
@@ -1121,8 +1121,8 @@
         },
         "Uniform": {
           "actual_nnz": 747652587,
-          "estimated_nnz": 34233683.689452,
-          "q_error": 21.839677,
+          "estimated_nnz": 34233684.370877,
+          "q_error": 21.839676,
           "ratio": 0.045788
         },
         "VP": {
@@ -1173,8 +1173,8 @@
         },
         "Uniform": {
           "actual_nnz": 1099970,
-          "estimated_nnz": 1330.086287,
-          "q_error": 826.99146,
+          "estimated_nnz": 1330.08629,
+          "q_error": 826.991458,
           "ratio": 0.001209
         },
         "VP": {
@@ -1373,7 +1373,7 @@
         },
         "Uniform": {
           "actual_nnz": 2600295,
-          "estimated_nnz": 119849.055386,
+          "estimated_nnz": 119849.055389,
           "q_error": 21.696416,
           "ratio": 0.046091
         },
@@ -1423,8 +1423,8 @@
         },
         "Uniform": {
           "actual_nnz": 391188,
-          "estimated_nnz": 22.587982,
-          "q_error": 17318.413332,
+          "estimated_nnz": 22.58794,
+          "q_error": 17318.445356,
           "ratio": 5.8e-05
         },
         "VP": {
@@ -1473,8 +1473,8 @@
         },
         "Uniform": {
           "actual_nnz": 597545,
-          "estimated_nnz": 259.940573,
-          "q_error": 2298.77542,
+          "estimated_nnz": 259.940578,
+          "q_error": 2298.775379,
           "ratio": 0.000435
         },
         "VP": {
